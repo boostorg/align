@@ -26,11 +26,17 @@ and macros, for the control, inspection, and diagnostic of memory alignment.
 [heading Dynamic allocation]
 
 C++11 added the ability to specify increased alignment (over-alignment) for
-class types. Unfortunately, `::operator new` allocation functions, `new`
-expressions and the Default Allocator, `std::allocator`, do not support
-dynamic memory allocation of over-aligned data. This library provides
-allocation functions and allocators that respect the alignment requirements of
-a type and so are suitable for allocating memory for over-aligned types.
+class types, but did not generally guarantee that dynamic allocation via new
+expressions or the default allocator would respect extended alignment. C++17
+added alignment-aware allocation functions taking `std::align_val_t`; ordinary
+new expressions for over-aligned types and `std::allocator<T>` can now respect
+the type's alignment. The alignment-unaware `::operator new(size)` overload
+still does not take an extended alignment requirement.
+
+This library provides allocation functions and allocators that respect the
+alignment requirements of a type on earlier language implementations. It is
+also useful for specifying a minimum alignment greater than the type's own
+alignment requirement and for adapting other allocators.
 
 [variablelist
 [[`aligned_alloc(alignment, size)`]
